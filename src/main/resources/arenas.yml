@@ -1,0 +1,60 @@
+# Per-arena coordinate overrides. Defaults match the datapack
+# (SwapperDatapacks/Espectral_Arcade_v1.6.0/DOCUMENTATION_ESPECTRAL_ARCADE.md §11).
+# Operators can override any field per-server without recompiling.
+lobby:
+  hub_box: { min: [-35, 85, -35], size: [70, 40, 70] }
+  void_floor: { min: [-200, -1, -350], size: [400, 71, 550] }
+  void_ceiling: { min: [-200, 70, -350], size: [400, 200, 230] }
+  anti_cheat_ceiling: { min: [-14, 114, -13], size: [27, 3, 26] }
+  anti_cheat_tp: [1.0, 94.0, 8.0]
+anvilstorm:
+  lobby_box: { min: [185, 80, -90], size: [30, 15, 30] }
+  floor_reset: { from: [192, 83, -83], to: [208, 83, -67] }
+  anvil_spawn: [200, 93, -87]
+  win_tp: [200, 87, -63]
+spleef:
+  lobby_box: { min: [-35, 75, -110], size: [70, 40, 70] }
+  void_box: { min: [-25, 60, -100], size: [50, 20, 50] }
+  floor_source: { from: [23, -4, -98], to: [-23, -4, -52] }
+  floor_dest: [[-23, 99, -98], [-23, 93, -98], [-23, 87, -98]]
+sumo:
+  lobby_box: { min: [-135, 75, -110], size: [70, 40, 70] }
+  void_box: { min: [-125, 60, -100], size: [50, 20, 50] }
+  floor_source: { from: [-123, -4, -98], to: [-77, -4, -52] }
+  win_tp: [-100, 91, -49]
+tntrun:
+  lobby_box: { min: [25, 75, -110], size: [70, 40, 70] }
+  void_box: { min: [75, 60, -100], size: [50, 20, 50] }
+  floor_source: { from: [123, -4, -98], to: [77, -4, -52] }
+  floor_dest: [[77, 99, -98], [77, 87, -98]]
+chhunt:
+  lobby_box: { min: [-231, 82, -106], size: [62, 36, 62] }
+  chicken_spawn: [-200, 100, -75]
+  max_players: 16
+  health_table:
+    "1": 18
+    "2": 18
+    "3": 18
+    "4": 26
+    "5": 34
+    "6": 42
+    "7": 22
+    "8": 27
+    "9": 32
+    "10": 36
+    "11": 24
+    "12": 27
+    "13": 30
+    "14": 33
+    "15": 25
+    "16": 27
+efifa:
+  lobby_box: { min: [-47, 98, 36], size: [95, 24, 79] }
+  pitch: { min: [-35, 98, 50], size: [71, 4, 51] }
+  ball_spawn: [0, 100, 75]
+  red_goal: [-35.7, 99, 71]
+  blue_goal: [34.7, 99, 71]
+  red_kickoff_spread: [18, 75]
+  blue_kickoff_spread: [-18, 75]
+  kickoff_barrier_z_range: [55, 95]
+  match_duration_ticks: 6000

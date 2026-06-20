@@ -1,0 +1,17 @@
+# Java source repo. Built artifacts and IDE state stay out.
+jar
+zip
+tar
+tgz
+tar.gz
+7z
+rar
+gz
+class
+db
+sqlite
+sqlite-journal
+log
+env
+key
+pem

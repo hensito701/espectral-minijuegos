@@ -1,0 +1,5 @@
+version: 1
+arcade:
+  prefix: "<b><dark_gray>[<gradient:aqua:white>Arcade<dark_gray>]</b> <gray>➤ "
+  # Per-namespace sections to be filled in during v1.0.0 implementation.
+  # See docs/PLAN_v1.0.0.md §9 for the planned structure.

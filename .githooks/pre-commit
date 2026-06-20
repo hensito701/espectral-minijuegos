@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# pre-commit hook for Espectral_UHC plugin
+# Enforces the version-bump rule from GIT_BRANCH_POLICY.md:
+# Any commit that modifies files under src/main/java/** MUST also
+# modify build.gradle (typically to bump version = '...') in the same commit.
+#
+# Install once per clone:
+#   git config core.hooksPath .githooks
+#
+# Bypass (only when intentional, e.g. cherry-picking from another branch):
+#   git commit --no-verify
+
+set -eo pipefail
+
+# Count staged Java files (any .java under src/main/java).
+staged_java=$(git diff --cached --name-only -- 'src/main/java/*.java' 'src/main/java/**/*.java' 2>/dev/null | wc -l | tr -d ' ')
+
+# Nothing to enforce.
+if [[ "$staged_java" -eq 0 ]]; then
+    exit 0
+fi
+
+# Staged build.gradle?
+if git diff --cached --name-only -- 'build.gradle' | grep -q '^build.gradle$'; then
+    exit 0
+fi
+
+# Use printf so we don't fight with heredoc / variable interpolation
+printf 'ERROR: staged changes touch src/main/java/** (%s files) but build.gradle is not modified.\n\n' "$staged_java" >&2
+printf 'The version-bump rule (see GIT_BRANCH_POLICY.md "Version bump rule")\n' >&2
+printf 'requires every commit that touches plugin source to also bump the\n' >&2
+printf 'plugin version in build.gradle.\n\n' >&2
+printf 'Fix:\n' >&2
+printf '  # 1. Determine next version (SemVer with -B/alpha/beta suffix allowed)\n' >&2
+printf '  # 2. Bump it: sed -i.bak "s/^version = .*/version = <next>/" build.gradle && rm build.gradle.bak\n' >&2
+printf '  # 3. Stage the bumped build.gradle: git add build.gradle\n' >&2
+printf '  # 4. Commit (do NOT --no-verify)\n\n' >&2
+printf 'Or, to bypass (only when you really know what you are doing):\n' >&2
+printf '  git commit --no-verify\n' >&2
+
+exit 1

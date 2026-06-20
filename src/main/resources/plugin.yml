@@ -1,0 +1,39 @@
+name: EspectralArcade
+version: '${version}'
+main: net.espectralgames.espectralArcade.EspectralArcade
+api-version: '1.21.11'
+prefix: Arcade
+load: POSTWORLD
+authors: [ MarkManFlame_55 ]
+description: Plugin port of the Espectral Arcade datapack — Lobby + Anvilstorm + Spleef + Sumo + TNT Run + Chicken Hunt + eFIFA for Paper 1.21.11
+commands:
+  arcade:
+    description: Comando principal del plugin de minijuegos
+    usage: /arcade <book|start|stop|rejoin|salvage|reload|linkhand|status>
+    aliases: [minijuegos, minigame]
+permissions:
+  arcade.host:
+    description: Permisos para gestionar minijuegos
+    default: op
+  arcade.bypass.cooldown:
+    description: Saltar cooldowns de cuenta atras
+    default: op
+  # Mirror UHC tier graph for consistency
+  espectral.admin:
+    description: "Permisos de Administrador"
+    default: op
+    children:
+      espectral.staff: true
+      espectral.host: true
+      arcade.host: true
+      arcade.bypass.cooldown: true
+  espectral.staff:
+    description: "Permisos de Staff"
+    children:
+      espectral.host: true
+      arcade.host: true
+      arcade.bypass.cooldown: true
+  espectral.host:
+    description: "Permisos de Host"
+    children:
+      arcade.host: true
