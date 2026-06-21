@@ -1,5 +1,17 @@
 version: 1
 arcade:
   prefix: "<b><dark_gray>[<gradient:aqua:white>Arcade<dark_gray>]</b> <gray>➤ "
-  # Per-namespace sections to be filled in during v1.0.0 implementation.
-  # See docs/PLAN_v1.0.0.md §9 for the planned structure.
+
+  efifa:
+    prefix: "<b><dark_gray>[<gradient:green:white>eFIFA<dark_gray>]</b> <gray>➤ "
+    joined: "¡Te has unido a eFIFA!"
+    left: "Has abandonado eFIFA."
+    queue: "En cola hasta que haya 2 jugadores."
+    queue_odd: "Cola por número impar de jugadores."
+    gol_red: "GOL! Marca %scorer%"
+    gol_blue: "GOL! Marca %scorer%"
+    own_goal: "%scorer% ha marcado en su propia portería..."
+    win_red: "El partido termina con victoria del equipo rojo, %r%-%b%"
+    win_blue: "El partido termina con victoria del equipo azul, %r%-%b%"
+    tie: "El partido ha terminado en empate, %r%-%b%"
+    ya: "¡YA!"

@@ -1,0 +1,21 @@
+# Espectral Arcade — config.yml
+# Defaults match docs/PLAN_v1.0.0.md §1. Operators can override any field
+# per-server without recompiling.
+
+# World name where the hub and minijuegos live.
+worldName: "minijuegos"
+
+# Honour the "admin" scoreboard tag for hub bypass semantics.
+adminBypass: true
+
+# Re-trigger cooldown on the lobby book (mirrors the 6 s countdown in the datapack).
+bookCooldownSeconds: 6
+
+# Keep arena chunks loaded between rounds so spreadplayers doesn't re-generate them.
+keepLoadedChunks: true
+
+# Force adventure mode + saturation for survival players inside the hub box.
+enableHubForcedGamemode: true
+
+# Eagerly load the minijuegos world on startup so /arcade works without a prior visit.
+enableEagerWorldLoad: true
